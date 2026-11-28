@@ -272,6 +272,8 @@ impl MrBeastfyApp {
         )
         .gen_range(0..presets.len() as u64) as usize;
 
+        println!("{:?}", random_preset);
+
         let (seed_count, seeds, colors, sim) =
             morph_sim::init_image(size.0, presets[random_preset].clone());
 
@@ -783,7 +785,7 @@ impl MrBeastfyApp {
             gif_recorder: gif_recorder::GifRecorder::new(),
             preview_image: None,
             stroke_count: 0,
-            gui: gui::GuiState::default(presets, random_preset, has_beastified_once),
+            gui: gui::GuiState::default(presets, 5, has_beastified_once),
             frame_count: 0,
             current_drawing_id: Arc::new(AtomicU32::new(0)),
             #[cfg(target_arch = "wasm32")]
